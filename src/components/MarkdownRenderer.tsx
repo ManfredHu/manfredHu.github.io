@@ -197,7 +197,7 @@ export default function MarkdownRenderer({
   )
 
   return (
-    <div className="markdown-body">
+    <div className="markdown-body" data-article-path={slug}>
       {hasFrontmatterTitle ? (
         <div className="article-header">
           <h1 className="article-header-title">

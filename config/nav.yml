@@ -194,6 +194,12 @@
       link: /AI/Codex
     - text: AI工具推荐
       link: /AI/2026-05-26.AI-recommend
+- text: 视听拾记
+  children:
+    - text: 让 Agent 写出可信任的代码
+      link: /media-notes/2026-12-08.all-code-is-slop
+    - text: Poteto：Agent 的规模化实践
+      link: /media-notes/2026-12-08.poteto-agent-scale
 - text: 其他
   children: 
     - text: 咖啡豆全指南

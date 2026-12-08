@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { load } from 'js-yaml'
 import NavTree from './NavTree'
@@ -12,9 +12,10 @@ import navRaw from '/config/nav.yml?raw'
 interface SidebarProps {
   open?: boolean
   onClose?: () => void
+  toggle?: ReactNode
 }
 
-export default function Sidebar({ open = false, onClose }: SidebarProps) {
+export default function Sidebar({ open = false, onClose, toggle }: SidebarProps) {
   const navNodes = useMemo<NavNode[]>(() => {
     try {
       const data = load(navRaw)
@@ -67,6 +68,7 @@ export default function Sidebar({ open = false, onClose }: SidebarProps) {
                   <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
                 </svg>
               </a>
+              {toggle}
             </div>
           </div>
           <p className="sidebar-subtitle">技术与生活</p>

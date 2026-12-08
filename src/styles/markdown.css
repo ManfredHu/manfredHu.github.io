@@ -216,6 +216,16 @@
   background-color: var(--ctp-mantle);
 }
 
+.markdown-body[data-article-path^='/media-notes/'] :is(th, td) {
+  vertical-align: top;
+}
+
+.markdown-body[data-article-path^='/media-notes/'] :is(th, td):first-child {
+  width: 22%;
+  min-width: 9rem;
+  white-space: nowrap;
+}
+
 /* Lists */
 .markdown-body ul,
 .markdown-body ol {

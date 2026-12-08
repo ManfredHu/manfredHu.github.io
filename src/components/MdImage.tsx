@@ -1,16 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import ImageLightbox from '@/components/ImageLightbox'
 
 type MdImageProps = React.ImgHTMLAttributes<HTMLImageElement>
 
-/** If an image hasn't loaded within this window, treat it as failed. */
-const LOAD_TIMEOUT = 15000
-
 /**
  * Markdown image that renders progressively (the partially-downloaded
  * image is shown over a shimmer skeleton instead of being hidden until
- * fully loaded), guards against a stuck request with a load timeout, and
- * offers a manual retry on failure.
+ * fully loaded) and offers a manual retry on failure.
  */
 export default function MdImage({ src, alt, ...props }: MdImageProps) {
   const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>(
@@ -19,24 +15,9 @@ export default function MdImage({ src, alt, ...props }: MdImageProps) {
   // Bumped on each retry to force the browser to re-request the image.
   const [attempt, setAttempt] = useState(0)
   const [previewing, setPreviewing] = useState(false)
-  const timerRef = useRef<number | null>(null)
-
-  const clearTimer = () => {
-    if (timerRef.current !== null) {
-      window.clearTimeout(timerRef.current)
-      timerRef.current = null
-    }
-  }
-
-  // Reset to loading and arm the timeout whenever the source or retry changes.
+  // Off-screen lazy images may wait indefinitely before the browser requests them.
   useEffect(() => {
-    if (!src) return
     setStatus('loading')
-    clearTimer()
-    timerRef.current = window.setTimeout(() => {
-      setStatus((prev) => (prev === 'loaded' ? prev : 'error'))
-    }, LOAD_TIMEOUT)
-    return clearTimer
   }, [src, attempt])
 
   if (!src) return null
@@ -100,14 +81,8 @@ export default function MdImage({ src, alt, ...props }: MdImageProps) {
         className="md-img"
         data-image-url={absoluteUrl}
         onClick={() => status === 'loaded' && setPreviewing(true)}
-        onLoad={() => {
-          clearTimer()
-          setStatus('loaded')
-        }}
-        onError={() => {
-          clearTimer()
-          setStatus('error')
-        }}
+        onLoad={() => setStatus('loaded')}
+        onError={() => setStatus('error')}
         {...props}
       />
       {previewing && (

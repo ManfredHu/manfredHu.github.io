@@ -194,6 +194,8 @@
       link: /AI/Codex
     - text: AI工具推荐
       link: /AI/2026-05-26.AI-recommend
+    - text: pstack 与 Matt Pocock Skills 指令工具箱
+      link: /AI/2026-12-16.pstack-and-matt-skills
 - text: 视听拾记
   children:
     - text: AI 转型与组织重构

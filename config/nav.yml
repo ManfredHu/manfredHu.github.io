@@ -196,6 +196,8 @@
       link: /AI/2026-05-26.AI-recommend
 - text: 视听拾记
   children:
+    - text: AI 转型与组织重构
+      link: /media-notes/2026-12-16.ai-era-org-redesign
     - text: 让 Agent 写出可信任的代码
       link: /media-notes/2026-12-08.all-code-is-slop
     - text: Poteto：Agent 的规模化实践

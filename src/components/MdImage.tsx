@@ -9,6 +9,10 @@ type MdImageProps = React.ImgHTMLAttributes<HTMLImageElement>
  * fully loaded) and offers a manual retry on failure.
  */
 export default function MdImage({ src, alt, ...props }: MdImageProps) {
+  // Markdown editors resolve this relative path from the article file; the site serves it at /images/.
+  const displaySrc = src?.startsWith('../images/')
+    ? `/images/${src.slice('../images/'.length)}`
+    : src
   const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>(
     'loading',
   )
@@ -18,25 +22,25 @@ export default function MdImage({ src, alt, ...props }: MdImageProps) {
   // Off-screen lazy images may wait indefinitely before the browser requests them.
   useEffect(() => {
     setStatus('loading')
-  }, [src, attempt])
+  }, [displaySrc, attempt])
 
-  if (!src) return null
+  if (!displaySrc) return null
 
   // Absolute URL based on the current origin (protocol + host). Site-relative
   // paths like "/images/foo.png" become "https://host/images/foo.png"; already
   // absolute URLs are returned unchanged.
-  let absoluteUrl = src
+  let absoluteUrl = displaySrc
   try {
-    absoluteUrl = new URL(src, window.location.href).href
+    absoluteUrl = new URL(displaySrc, window.location.href).href
   } catch {
-    absoluteUrl = src
+    absoluteUrl = displaySrc
   }
 
   // Cache-bust on retry so a previously-failed response isn't reused.
   const resolvedSrc =
     attempt === 0
-      ? src
-      : `${src}${src.includes('?') ? '&' : '?'}_retry=${attempt}`
+      ? displaySrc
+      : `${displaySrc}${displaySrc.includes('?') ? '&' : '?'}_retry=${attempt}`
 
   const retry = () => setAttempt((a) => a + 1)
 

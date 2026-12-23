@@ -294,9 +294,11 @@ alias work="cd /Users/xxx/work"
 
 自动记录下前N个剪辑板的东西，后面可以用到可以返回去找。快捷键 `Shift+Command+V`
 
-### [Xnip](http://zh.xnipapp.com/)
+### [CapCap](https://github.com/realskyrin/capcap)
 
-截图用，系统自带的截图有点不灵活片，不能标注。之前用的腾讯的[截图](https://jietu.qq.com/)也很好用，不过新的mac用不了
+**比[Xnip](http://zh.xnipapp.com/)好用很多**
+
+其他的还有 腾讯的[截图](https://jietu.qq.com/)
 
 ### [翻译Bob](https://ripperhe.gitee.io/bob/#/)
 

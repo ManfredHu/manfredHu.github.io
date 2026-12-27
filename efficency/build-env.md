@@ -219,12 +219,11 @@ ctrl+u up上翻半页
 
 ### 窗口管理软件
 
-2026.02.28更新: Mac更新了系统自带了窗口管理功能，感觉已经够用了。系统偏好设置 -> 键盘 -> 键盘快捷键 -> 窗口
+日常分屏可以用 macOS 自带的窗口平铺，快捷键在「系统设置 → 键盘 → 键盘快捷键 → 窗口」里。
 
 ![](/images/build-env/keyborad-window-resize.png)
 
-~~[Moom](https://manytricks.com/moom/)，可以快捷键编排窗口大小和位置，附上个人快捷键设置，在VSCode需要多项目分屏的时候特好用~~
-![](/images/ppl/kfxb3W.png)
+装好 Alfred Powerpack 的 [Automation Tasks](https://www.alfredapp.com/help/workflows/automations/automation-task/list/) 后，把 `Hotkey` 连到 `Resize Window from Preset` 就能替代 [Moom](https://manytricks.com/moom/) 的分屏快捷键，比如用 `⌥⇧⌘[` 把编辑器放到左侧 2/3，用 `⌥⇧⌘]` 把终端放到右侧 1/3。
 
 也有推荐[Rectangle](https://github.com/rxhanson/Rectangle)的感兴趣的可以试试
 
@@ -316,10 +315,9 @@ alias work="cd /Users/xxx/work"
 
 vscode插件 [Luna Paint](https://marketplace.visualstudio.com/items?itemName=Tyriar.luna-paint)，因为PhotoShop需要版权且对电脑来说太重，推荐一个VSCode轻量的小软件处理图片，比如裁剪之类的很方便
 
-### [Thor](https://github.com/gbammc/Thor)
-雷神索尔，快捷键控制窗口切换，真的是像闪电⚡️一样快的切换，跟`cmd+tab`不一样，Thor是支持DIY快捷键的，你可以给每一个应用程序定义自己的快捷键。
+### 应用快捷键
 
-cmd+1~9让你有一种打dota改键操作的快感
+我已经停用 [Thor](https://github.com/gbammc/Thor)，改用 Alfred Powerpack 的 `Hotkey` 连接 [Launch Apps / Files](https://www.alfredapp.com/help/workflows/actions/launch-apps-files/)，选中 Ghostty 并勾选 `Toggle visibility for apps`，就能用 `⌃⇧T` 唤起或隐藏终端。
 
 ### 常用cli 
 - [npkill](https://www.npmjs.com/package/npkill) 用于管理整个电脑的node_modules
